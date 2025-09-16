@@ -1,0 +1,169 @@
+{
+  "organization": "Acme Corporation",
+  "frameworks": [
+    "NIST CSF 2.0",
+    "NIS2",
+    "DORA",
+    "CMMC 2.0"
+  ],
+  "context": {
+    "governance": {
+      "risk_management_strategy": "Acme maintains an executive-level risk management board to define and periodically review cybersecurity risk appetites, tolerances, and policies, in compliance with NIST CSF 2.0 Govern and DORA requirements.",
+      "roles_responsibilities": [
+        {
+          "role": "Chief Information Security Officer",
+          "responsibility": "Establish and monitor cybersecurity risk strategy, approve risk acceptance and mitigation plans."
+        },
+        {
+          "role": "IT Security Manager",
+          "responsibility": "Implement technical controls, oversee incident response, coordinate compliance with regulatory frameworks."
+        }
+      ],
+      "continuous_improvement": "All policies are reviewed and updated annually or in response to major incidents or regulatory changes."
+    },
+    "identify": {
+      "asset_management": "Maintain an up-to-date asset inventory with ownership and risk categorization. Full compliance reporting per NIST CSF 2.0 ID.AM and NIS2.",
+      "threat_intelligence": "Acme uses automated feeds to monitor emerging threats relevant to its sector and reports findings to the risk management board."
+    },
+    "protect": {
+      "access_control": "Limit user, service, and device access to sensitive assets. Enforce multi-factor authentication for privileged accounts in line with NIS2 and CMMC requirements.",
+      "data_encryption": "All sensitive data is encrypted at rest and in transit using industry standards (e.g., AES-256). Compliance is monitored quarterly.",
+      "secure_development": "Secure coding practices integrated into the SDLC. Code reviews and automated scanning are mandatory for all releases."
+    },
+    "detect": {
+      "anomalous_activity_monitoring": "Continuous monitoring of all networks and endpoints using SIEM tools to detect malicious activity per NIST CSF 2.0 and DORA.",
+      "vulnerability_scanning": "Perform monthly vulnerability scans of external assets and quarterly scans of internal assets. All findings are tracked and remediated."
+    },
+    "respond": {
+      "incident_response_plan": {
+        "policy_id": "IR-001",
+        "title": "Incident Response Plan",
+        "description": "Establishes the procedures for identifying, triaging, responding to, and recovering from cybersecurity incidents.",
+        "objectives": [
+          "Minimize impact of incidents on operations.",
+          "Ensure rapid containment and remediation.",
+          "Comply with regulatory notification requirements."
+        ],
+        "roles_responsibilities": [
+          {
+            "role": "Incident Response Manager",
+            "responsibility": "Lead all incident response activities and coordinate with internal and external stakeholders."
+          },
+          {
+            "role": "Communications Lead",
+            "responsibility": "Manage incident notifications to executives, regulators, and affected parties."
+          }
+        ],
+        "procedures": {
+          "detection": [
+            "Monitor networks, endpoints, and cloud assets for anomalous activity using SIEM and threat intelligence tools.",
+            "Automated alerts are generated for suspected incidents."
+          ],
+          "triage": [
+            "Analyze and classify incidents by severity and impact.",
+            "Determine affected systems and data."
+          ],
+          "containment": [
+            "Isolate compromised assets from the network.",
+            "Disable affected user accounts if necessary."
+          ],
+          "eradication": [
+            "Remove threats and malware from compromised systems.",
+            "Apply patches and update configurations as needed."
+          ],
+          "recovery": [
+            "Restore services and data from verified backups.",
+            "Monitor for reoccurrence and validate remediation."
+          ],
+          "post-incident_review": [
+            "Conduct post-mortem to improve policies and response procedures.",
+            "Document lessons learned and update IR plan."
+          ]
+        },
+        "regulatory_reporting": {
+          "requirement": "Notify relevant authorities (e.g., DPA, national regulator) within 72 hours of qualifying incident",
+          "notification_steps": [
+            "Prepare summary of events, impact, and actions taken.",
+            "Submit report via prescribed government portals."
+          ]
+        },
+        "testing_training": {
+          "requirement": "Conduct incident response tabletop exercises twice per year.",
+          "staff_training": "All employees receive IR awareness training annually; IR team receives advanced training quarterly."
+        },
+        "last_updated": "2025-09-16"
+      },
+      "emergency_communication_protocol": {
+        "policy_id": "IR-002",
+        "title": "Emergency Communication Protocol",
+        "description": "Defines how and when incident communications are executed internally and externally.",
+        "procedures": [
+          "Activate dedicated crisis communication channels for priority incidents.",
+          "Ensure timely updates to affected employees, customers, and partners.",
+          "Maintain encrypted logs of all communications."
+        ],
+        "contacts": [
+          {
+            "name": "IS Manager",
+            "email": "is.manager@acme.com"
+          },
+          {
+            "name": "Legal Counsel",
+            "email": "legal@acme.com"
+          }
+        ],
+        "last_updated": "2025-09-16"
+      },
+      "ransomware_containment_policy": {
+        "policy_id": "IR-RANSOMWARE-001",
+        "title": "Ransomware Containment Policy",
+        "description": "Defines procedures for rapid containment of ransomware threats to prevent spread, preserve forensic evidence, and enable effective eradication and recovery.",
+        "roles_responsibilities": [
+          {
+            "role": "Incident Response Lead",
+            "responsibility": "Directs containment actions, coordinates internal teams, and communicates status to executive leadership."
+          },
+          {
+            "role": "Network Administrator",
+            "responsibility": "Executes network isolation, disables affected accounts, and ensures safe disconnection of compromised assets."
+          }
+        ],
+        "containment_actions": [
+          "Immediately disconnect infected systems (wired, Wi-Fi, mobile interfaces) from all networks. Use host isolation in EDR tools if available.",
+          "Do not power off affected systems; place in sleep or hibernate mode to preserve memory and forensic evidence.",
+          "Suspend or revoke sessions for compromised accounts in identity providers (IdP) and force password resets.",
+          "Block or deactivate all accounts potentially involved with the attack.",
+          "Disable SMB shares and network file storage where lateral movement may occur.",
+          "Implement firewall and NAC blocks on malicious IPs/domains identified via threat intelligence.",
+          "Disconnect external devices (USB drives, mobile phones, attached peripherals) from any affected machine.",
+          "Segregate unaffected networks or segments to prevent further ransomware propagation.",
+          "Preserve all system, authentication, and network event logs for investigation."
+        ],
+        "communication_protocol": {
+          "internal": [
+            "Notify Incident Response Team and executive leadership within 30 minutes of detection.",
+            "Activate crisis communication channels and update all IT staff."
+          ],
+          "external": [
+            "Coordinate with legal and PR for customer, regulatory, and law enforcement notifications as required by jurisdiction.",
+            "Fulfill regulatory notification requirements within 72 hours, including details of impact, containment steps taken, and ongoing remediation."
+          ]
+        },
+        "forensic_preservation": [
+          "Ensure systems are not wiped or reimaged until the investigation is complete.",
+          "Collect volatile memory, system images, and relevant log files for post-incident analysis."
+        ],
+        "review_training": {
+          "post_incident_review": "Conduct a review after all ransomware events, update playbook and containment procedures.",
+          "training": "All incident response personnel receive quarterly scenario-based ransomware containment training."
+        },
+        "last_updated": "2025-09-16"
+      }
+    }
+  },
+  "compliance": {
+    "audit_schedule": "Annual compliance audits against NIST CSF 2.0, DORA, and CMMC requirements.",
+    "training": "All employees receive cybersecurity awareness training at onboarding and annually thereafter. Specialized training for privileged users every six months."
+  }
+}
+

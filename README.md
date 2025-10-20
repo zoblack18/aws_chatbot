@@ -10,26 +10,26 @@ The assistant is designed to help users answer security-related questions while 
 
 AWS Lambda
 
-Handles user input.
+  Handles user input.
 
-Fetches reference data from S3.
+  Fetches reference data from S3.
 
-Builds a structured prompt for the model.
+  Builds a structured prompt for the model.
 
-Calls the SageMaker endpoint and returns the response.
+  Calls the SageMaker endpoint and returns the response.
 
 Amazon S3
 
-Stores security reference data (e.g., totalSecurity.json) used to enrich answers.
+  Stores security reference data (e.g., totalSecurity.json) used to enrich answers.
 
 Amazon SageMaker (JumpStart)
 
-Hosts the LLM endpoint.
+  Hosts the LLM endpoint.
 
 Generates responses based on user input and contextual data.
 
 IAM Permissions:
-sagemaker:InvokeEndpoint – for calling the model. s3:GetObject & s3:ListBucket – for fetching contextual data.
+sagemaker: InvokeEndpoint – for calling the model. s3:GetObject & s3:ListBucket – for fetching contextual data.
 
 🔐 Features
 
@@ -49,11 +49,11 @@ Lambda pulls knowledge from S3 (reference dataset).
 
 Prompt is built with:
 
-User query
+  User query
 
-Security frameworks & assistant role
+  Security frameworks & assistant role
 
-Reference data
+  Reference data
 
 Prompt is sent to the SageMaker LLM endpoint.
 
